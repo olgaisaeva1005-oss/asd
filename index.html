@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ольга Исаева – Таролог и Матрица судьбы</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Nunito', sans-serif; background-color: #fffaf8; color: #333; margin: 0; padding: 20px; line-height: 1.6; }
+h1, h2, h3 { color: #444; }
+h1 { font-size: 2em; margin-bottom: 0.3em; text-align: center; color: #d97706; }
+h2 { margin-top: 1.5em; margin-bottom: 0.5em; display: flex; align-items: center; gap: 10px; }
+.service { background-color: #fff; border: 1px solid #ffe4d6; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.2s; }
+.service:hover { transform: translateY(-3px); }
+.button { display: inline-block; margin-top: 12px; padding: 10px 20px; color: #fff; background-color: #f97316; border-radius: 12px; text-decoration: none; font-weight: bold; transition: background 0.3s; }
+.button:hover { background-color: #c2410c; }
+a { color: #f97316; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.service-title { font-weight: 700; font-size: 1.1em; }
+#matrixCalculator { background-color: #fff3e0; padding: 20px; border-radius: 16px; margin-bottom: 20px; }
+input[type="date"] { padding: 8px; border-radius: 8px; border: 1px solid #ccc; width: 100%; max-width: 200px; }
+#result { margin-top: 15px; font-weight: 600; }
+@media (max-width: 768px) { body { padding: 15px; } h1 { font-size: 1.8em; } .service { padding: 15px; } .button { padding: 8px 16px; font-size: 0.95em; } }
+@media (max-width: 480px) { h1 { font-size: 1.6em; } h2 { font-size: 1.1em; flex-direction: column; align-items: flex-start; } .service { padding: 12px; } .button { width: 100%; text-align: center; } }
+</style>
+</head>
+<body>
+
+<h1>Ольга Исаева</h1>
+<p style="text-align:center;"><strong>Консультант метода «Матрица судьбы» и таролог</strong></p>
+<p style="text-align:center;">Я помогаю разобраться в жизненном пути, отношениях, финансах и талантах с помощью Таро и Матрицы судьбы. Получите точные рекомендации и практические инструменты для гармоничной жизни.</p>
+
+<h2>🌟 Матрица судьбы</h2>
+
+<div id="matrixCalculator">
+  <h3>Калькулятор Матрицы судьбы</h3>
+  <p>Введите вашу дату рождения, чтобы узнать зону комфорта и тип энергии:</p>
+  <input type="date" id="birthDate">
+  <button class="button" onclick="calculateMatrix()">Рассчитать</button>
+  <div id="result"></div>
+</div>
+
+<script>
+function calculateMatrix() {
+    const birthDate = document.getElementById('birthDate').value;
+    if(!birthDate) { alert('Пожалуйста, введите дату рождения'); return; }
+
+    const date = new Date(birthDate);
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+
+    const destinyNumber = ((day + month + year) % 22) || 22; // от 1 до 22 (как карты Таро)
+
+    // Энергии Таро от Шута до Мира
+    const energies = [
+        {name:"Шут", description:"Начало нового пути, энергия свободы и спонтанности."},
+        {name:"Маг", description:"Творчество, умение проявлять себя, управлять ресурсами."},
+        {name:"Верховная Жрица", description:"Интуиция, внутреннее знание, наблюдение и мудрость."},
+        {name:"Императрица", description:"Творчество, забота, гармония и изобилие."},
+        {name:"Император", description:"Структура, стабильность, ответственность и власть."},
+        {name:"Иерофант", description:"Мудрость, наставничество, духовные традиции."},
+        {name:"Влюбленные", description:"Выбор, гармония отношений, важные решения."},
+        {name:"Колесница", description:"Движение, решительность, достижение целей."},
+        {name:"Сила", description:"Внутренняя сила, смелость, уверенность."},
+        {name:"Отшельник", description:"Размышления, поиск истины, самопознание."},
+        {name:"Колесо Фортуны", description:"Перемены, циклы, принятие судьбы."},
+        {name:"Справедливость", description:"Честность, баланс, принятие решений."},
+        {name:"Повешенный", description:"Пересмотр ценностей, пауза, новые перспективы."},
+        {name:"Смерть", description:"Трансформация, конец старого и начало нового."},
+        {name:"Умеренность", description:"Гармония, баланс, интеграция разных сторон жизни."},
+        {name:"Дьявол", description:"Ограничения, зависимости, работа с теневыми аспектами."},
+        {name:"Башня", description:"Резкие изменения, разрушение старого, освобождение."},
+        {name:"Звезда", description:"Надежда, вдохновение, духовный рост."},
+        {name:"Луна", description:"Интуиция, эмоции, скрытое, подсознание."},
+        {name:"Солнце", description:"Радость, успех, ясность, энергия жизни."},
+        {name:"Суд", description:"Возрождение, осознанные решения, итог прошлого."},
+        {name:"Мир", description:"Завершение, целостность, гармония, успех в пути."}
+    ];
+
+    const energy = energies[destinyNumber - 1];
+
+    let comfortZone;
+    if(destinyNumber <= 7) comfortZone = "Ваша зона комфорта — внутреннее развитие и духовные практики.";
+    else if(destinyNumber <= 14) comfortZone = "Ваша зона комфорта — баланс между личными ресурсами и окружающим миром.";
+    else comfortZone = "Ваша зона комфорта — активное проявление себя, действия и достижения целей.";
+
+    const resultDiv = document.getElementById('result');
+    resultDiv.innerHTML = `
+        <p>🔢 <strong>Число вашей Матрицы судьбы:</strong> ${destinyNumber}</p>
+        <p>✨ <strong>Тип энергии:</strong> ${energy.name}</p>
+        <p>${energy.description}</p>
+        <p>🌿 <strong>Зона комфорта:</strong> ${comfortZone}</p>
+        <a class="button" href="https://wa.me/79511622472?text=Здравствуйте,%20хочу%20записаться%20на%20консультацию%20по%20Матрице%20судьбы">💬 Записаться на консультацию</a>
+    `;
+}
+</script>
+
+</body>
+</html>
